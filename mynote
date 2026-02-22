@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DEFAULT_NOTES_FILE="${MYNOTE_FILE:-$HOME/notes.md}"
+
+if [ $# -eq 0 ]; then
+  echo "Usage: mynote <text>" >&2
+  exit 1
+fi
+
+TODAY="## $(date '+%Y-%m-%d')"
+if ! grep -qF "$TODAY" "$DEFAULT_NOTES_FILE" 2>/dev/null; then
+  [ -s "$DEFAULT_NOTES_FILE" ] && echo "" >> "$DEFAULT_NOTES_FILE"
+  echo "$TODAY" >> "$DEFAULT_NOTES_FILE"
+fi
+echo "- $(date '+%H:%M') $*" >> "$DEFAULT_NOTES_FILE"
